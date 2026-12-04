@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANIME HUB</title>
+<link rel="stylesheet" href="css/style.css?v=3">
+</head>
+
+<body>
+<div id="welcomeScreen">
+  <div class="welcome-content">
+    <h1>WELCOME TO</h1>
+    <h2>⚡ ANIME HUB ⚡</h2>
+    <p>YOUR ANIME UNIVERSE</p>
+  </div>
+</div>
+
+<style>
+#welcomeScreen {
+ position:fixed; inset:0; z-index:99999;
+ display:flex; align-items:center; justify-content:center;
+ background:#080612; text-align:center;
+ animation:welcomeFade 3.5s forwards;
+}
+.welcome-content h1 {
+ color:white; letter-spacing:5px;
+ text-shadow:0 0 15px #a855f7;
+}
+.welcome-content h2 {
+ color:#c084fc; font-size:38px;
+ text-shadow:0 0 15px #a855f7, 0 0 35px #22d3ee;
+ animation:welcomeGlow 1s infinite alternate;
+}
+.welcome-content p {color:#22d3ee;letter-spacing:4px;}
+@keyframes welcomeGlow {
+ to {transform:scale(1.08);text-shadow:0 0 30px #a855f7;}
+}
+@keyframes welcomeFade {
+ 0%,75% {opacity:1;visibility:visible;}
+ 100% {opacity:0;visibility:hidden;pointer-events:none;}
+}
+</style>
+
+
+<header class="app-header">
+    <h1>⚡ ANIME HUB</h1>
+    <input type="search" id="search" placeholder="🔍 Search anime...">
+</header>
+
+<nav class="main-nav">
+    <button onclick="location.reload()">🏠 Home</button>
+    <button onclick="document.getElementById('animeList').scrollIntoView()">🔥 Trending</button>
+    <button onclick="document.getElementById('hindiList').scrollIntoView()">🇮🇳 Hindi Dubbed</button>
+    <button onclick="document.getElementById('movieList').scrollIntoView()">🎬 Movies</button>
+    <button onclick="showMyList()">❤️ My List</button>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <span>WELCOME TO ANIME HUB</span>
+        <h2>YOUR ANIME<br>UNIVERSE</h2>
+        <p>Discover amazing anime adventures.</p>
+        <button onclick="document.getElementById('animeList').scrollIntoView()">
+            EXPLORE ANIME →
+        </button>
+    </div>
+</section>
+
+<main>
+
+    <h2>🔥 Trending Anime</h2>
+    <div class="anime-grid" id="animeList"></div>
+
+    <h2>⭐ Popular Anime</h2>
+    <div class="anime-grid" id="popularList"></div>
+
+    <h2>🇮🇳 Hindi Dubbed Anime</h2>
+    <div class="anime-grid" id="hindiList"></div>
+
+    <h2>🎬 Anime Movies</h2>
+    <div class="anime-grid" id="movieList"></div>
+
+    <h2>❤️ My List</h2>
+    <div class="anime-grid" id="myList"></div>
+
+</main>
+
+<footer>
+    <p>⚡ ANIME HUB © 2026</p>
+    <p>Explore Your Anime Universe</p>
+</footer>
+
+<script src="js/app.js"></script>
+
+
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆</button>
+<script>
+const topBtn = document.getElementById("backToTop");
+window.addEventListener("scroll", () => {
+  topBtn.style.display = window.scrollY > 300 ? "block" : "none";
+});
+</script>
+</body>
+
+</html>
