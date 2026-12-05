@@ -574,8 +574,8 @@ function loadAnimePoster(anime, img) {
         });
 
         posterQueue = posterCache[anime.name].then(
-            () => new Promise(resolve => setTimeout(resolve, 1300)),
-            () => new Promise(resolve => setTimeout(resolve, 1300))
+            () => new Promise(resolve => setTimeout(resolve, 200)),
+            () => new Promise(resolve => setTimeout(resolve, 200))
         );
     }
 
