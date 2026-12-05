@@ -772,3 +772,72 @@ footer {
     box-shadow: 0 0 15px #a855f7;
     cursor: pointer;
 }
+
+/* ANIME HUB - NEON GALAXY UPGRADE */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background:
+        radial-gradient(ellipse at top left, #251044 0%, transparent 45%),
+        radial-gradient(ellipse at bottom right, #10234a 0%, transparent 45%),
+        #080612;
+}
+
+.anime-card {
+    position: relative;
+    border: 1px solid #56358a;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #211633, #0c1020);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.anime-card:hover {
+    transform: translateY(-8px);
+    border-color: #22d3ee;
+    box-shadow: 0 0 12px #a855f7, 0 0 28px #22d3ee55;
+}
+
+.anime-card img {
+    transition: transform .4s ease, filter .4s ease;
+}
+
+.anime-card:hover img {
+    transform: scale(1.06);
+    filter: brightness(1.12);
+}
+
+main > h2 {
+    color: #e9d5ff;
+    border-left: 4px solid #a855f7;
+    padding-left: 12px;
+    margin-top: 35px;
+    text-shadow: 0 0 12px #9333ea88;
+}
+
+.app-header h1 {
+    color: #d8b4fe;
+    text-shadow: 0 0 12px #a855f7, 0 0 25px #22d3ee;
+}
+
+.main-nav button:hover {
+    border-color: #22d3ee;
+    box-shadow: 0 0 14px #22d3ee77;
+}
+
+button {
+    transition: .25s ease;
+}
+
+@media (max-width: 600px) {
+    .anime-card {
+        border-radius: 13px;
+    }
+
+    .anime-card img {
+        height: 205px;
+    }
+}
+
