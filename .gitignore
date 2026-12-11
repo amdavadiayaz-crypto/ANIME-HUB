@@ -1,0 +1,6 @@
+*.backup*
+*-backup*
+*.before-*
+*.demo-backup
+videos/
+video-test.html
