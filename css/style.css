@@ -285,7 +285,7 @@ footer {
     font-size: 15px;
 }
 
-.details-box button:not(.close-btn) {
+.details-box button:not(.close-btn):not(.back-btn) {
     width: 100%;
     padding: 14px;
     margin-top: 12px;
@@ -876,4 +876,295 @@ main {
 .hero {
     border: 1px solid #a855f7;
     box-shadow: 0 0 25px #9333ea44, 0 10px 35px #0008;
+}
+
+
+
+/* FEATURED ANIME SLIDER - FULL WIDTH POSTER */
+.featured-slider {
+    position: relative;
+    width: 100%;
+    height: auto;
+    margin: 20px auto 35px;
+    overflow: hidden;
+    background: #080612;
+    border-radius: 16px;
+}
+
+.featured-slide {
+    position: relative;
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #080612;
+}
+
+.featured-poster {
+    position: relative;
+    display: block;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: calc(100% - 20px);
+    max-width: 440px;
+    height: auto;
+    max-height: none;
+    margin: 12px auto 0;
+    object-fit: contain;
+}
+
+.featured-info {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    width: 100%;
+    padding: 15px 18px 45px;
+    box-sizing: border-box;
+    color: white;
+    background: linear-gradient(transparent, rgba(0,0,0,.96));
+    z-index: 2;
+}
+
+.featured-info h2 {
+    font-size: 25px;
+    margin: 8px 0;
+    color: white;
+}
+
+.featured-info p {
+    color: #ddd;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.featured-info button {
+    margin-top: 8px;
+    padding: 10px 20px;
+    border: 0;
+    border-radius: 8px;
+    background: #9333ea;
+    color: white;
+    font-weight: bold;
+}
+
+.slider-arrow {
+    position: absolute;
+    top: 35%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    color: white;
+    background: transparent;
+    box-shadow: none;
+    font-size: 20px;
+}
+
+.slider-arrow.prev { left: 12px; }
+.slider-arrow.next { right: 12px; }
+
+/* HIDE SLIDER DOTS */
+
+/* PREMIUM CINEMATIC ANIME DETAILS */
+.premium-details {
+    width: min(94%, 520px);
+    max-width: 520px;
+    max-height: 92vh;
+    padding: 0;
+    overflow-y: auto;
+    border-radius: 22px;
+    background: #100b1d;
+    border: 1px solid #a855f7;
+    box-shadow: 0 0 35px #9333ea77;
+}
+
+.details-hero {
+    position: relative;
+    height: 330px;
+    overflow: hidden;
+}
+
+.details-hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+    display: block;
+}
+
+.details-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, #100b1d 0%, transparent 75%);
+}
+
+.premium-details .close-btn {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 3;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid #fff6;
+    background: #080612cc;
+    color: white;
+    font-size: 21px;
+}
+
+.details-title {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: 18px;
+    z-index: 2;
+}
+
+.details-title h2 {
+    color: #fff;
+    font-size: 28px;
+    margin: 0 0 7px;
+}
+
+.details-title p {
+    color: #c4b5fd;
+    margin: 0;
+}
+
+.details-content {
+    padding: 18px;
+}
+
+.details-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 16px;
+}
+
+.details-meta span {
+    background: #25163b;
+    border: 1px solid #7041a5;
+    color: #e9d5ff;
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-size: 13px;
+}
+
+.details-language {
+    color: #67e8f9;
+    margin: 12px 0;
+}
+
+.premium-details .details-story {
+    color: #ddd6fe;
+    line-height: 1.7;
+    margin: 14px 0 20px;
+}
+
+.premium-details .details-content > button {
+    width: 100%;
+    padding: 13px;
+    margin: 7px 0;
+    border: 1px solid #8b5cf6;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #321653, #17294a);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.premium-details .details-content > .details-main-btn {
+    background: linear-gradient(135deg, #7c3aed, #0891b2);
+    border: none;
+}
+
+@media (max-width: 600px) {
+    .premium-details {
+        width: 96%;
+        max-height: 94vh;
+    }
+
+    .details-hero {
+        height: 300px;
+    }
+
+    .details-title h2 {
+        font-size: 24px;
+    }
+}
+
+
+
+/* TRANSPARENT BACK BUTTON */
+.details-box .back-btn {
+    position: static;
+    display: inline-block;
+    width: auto;
+    height: auto;
+    padding: 8px 0;
+    margin: 8px 0 14px;
+    color: white;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    font-size: 16px;
+}
+
+/* FORCE REMOVE BACK BUTTON BACKGROUND */
+.details-box button.back-btn,
+.details-box button.back-btn:hover,
+.details-box button.back-btn:active,
+.details-box button.back-btn:focus {
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    outline: none !important;
+    border-radius: 0 !important;
+    color: white !important;
+}
+
+.details-box .back-btn {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    background: none !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 8px 0 !important;
+}
+
+/* FINAL BACK BUTTON FIX */
+.details-box button.back-btn,
+.details-box button.back-btn:hover,
+.details-box button.back-btn:active,
+.details-box button.back-btn:focus,
+.details-box button.back-btn:focus-visible {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+    color: white !important;
+    -webkit-tap-highlight-color: transparent !important;
+}
+
+.details-box button.back-btn::before,
+.details-box button.back-btn::after {
+    display: none !important;
+    content: none !important;
 }

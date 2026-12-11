@@ -46,9 +46,16 @@ const animeData = [
         genre: "Adventure",
         image: "https://cdn.myanimelist.net/images/anime/1887/92364.jpg",
         story: "Goku और उसके दोस्तों के रोमांच की कहानी।"
-    }
+    },
+    {
+        name: "Big Buck Bunny Demo",
+    genre: "Animation · Video Demo",
+    image: "https://placehold.co/300x420/171127/ffffff?text=Video+Demo",
+    story: "ANIME-HUB video player ka demo episode.",
+    year: "2008",
+    episodes: 1
+}
 ];
-
 const freeHindiCatalog = ['Jujutsu Kaisen', 'Blue Lock', 'Attack on Titan', 'My Hero Academia', 'Overlord', 'One Punch Man', 'Hunter x Hunter', "JoJo's Bizarre Adventure", 'Assassination Classroom', 'SPY x FAMILY', 'Fairy Tail', 'Fairy Tail: 100 Years Quest', 'Re:ZERO - Starting Life in Another World', 'That Time I Got Reincarnated as a Slime', 'Classroom of the Elite', 'Mob Psycho 100', 'Tokyo Revengers', 'DAN DA DAN', 'Pokémon Journeys: The Series', 'Pokémon Horizons: The Series', 'Pokémon the Series: XY', 'Pokémon the Series: XYZ', 'Pokémon: Diamond and Pearl', 'Zom 100: Bucket List of the Dead', 'Welcome to Demon School! Iruma-kun', 'Mushoku Tensei: Jobless Reincarnation', 'The God of High School', 'Yowayowa Sensei', 'Skeleton Knight in Another World', 'Cells at Work!', 'Junji Ito Collection', "BOFURI: I Don't Want to Get Hurt, so I'll Max Out My Defense!", 'Campfire Cooking in Another World with My Absurd Skill', 'Ragna Crimson', 'I Was Reincarnated as the 7th Prince', "The World's Finest Assassin Gets Reincarnated in Another World", "Welcome to the Outcast's Restaurant!", "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World", 'Reborn to Master the Blade: From Hero-King to Extraordinary Squire', 'Dekin no Mogura: The Earthbound Mole', "Even Given the Worthless Appraiser Class, I'm Actually the Strongest", 'I Parry Everything', 'Easygoing Territory Defense by the Optimistic Lord'];
 
 const freeHindiSet = new Set(freeHindiCatalog);
@@ -86,6 +93,24 @@ const animeInfo = {
 animeData.forEach(anime => {
     Object.assign(anime, animeInfo[anime.name]);
 });
+
+const additionalAnimeNames = ['Naruto Shippuden', 'Black Clover', 'Haikyu!!', 'Dr. Stone', 'Vinland Saga', 'Fire Force', 'The Rising of the Shield Hero', 'KonoSuba', 'Sword Art Online', 'Tokyo Ghoul', 'Parasyte', 'Erased', 'Steins;Gate', 'Code Geass', 'Fullmetal Alchemist: Brotherhood', 'Bleach', 'Boruto', 'Hellsing Ultimate', 'The Seven Deadly Sins', 'Noragami', 'Blue Exorcist', 'Soul Eater', 'Black Butler', "Kuroko's Basketball", 'Slam Dunk', 'Initial D', 'Bungo Stray Dogs', 'The Promised Neverland', 'Made in Abyss', 'Drifters', 'Akame ga Kill!', 'Seraph of the End', 'Food Wars!', 'The Disastrous Life of Saiki K.', 'Hyouka', 'Your Lie in April', 'Violet Evergarden', 'Toradora!', 'Fruits Basket', 'Horimiya', 'Kaguya-sama: Love Is War', "The Ancient Magus' Bride", 'Log Horizon', 'No Game No Life', 'Grimgar: Ashes and Illusions', 'The Faraway Paladin', 'Tsukimichi: Moonlit Fantasy', 'The Eminence in Shadow', 'The Misfit of Demon King Academy', 'The Devil Is a Part-Timer!', "Frieren: Beyond Journey's End"];
+
+const additionalAnime = additionalAnimeNames
+    .filter(name => !animeData.some(anime => anime.name === name))
+    .map(name => ({
+        name,
+        genre: "Anime",
+        image: "https://placehold.co/300x420/171127/ffffff?text=Loading",
+        story: "Anime details are being updated.",
+        hindiDub: false,
+        year: "—",
+        episodes: "—",
+        rating: "—"
+    }));
+
+animeData.push(...additionalAnime);
+
 
 function displayAnime(list, elementId) {
     const container = document.getElementById(elementId);
@@ -126,33 +151,45 @@ function showDetails(anime) {
     }
 
     page.innerHTML = `
-        <div class="details-box">
-            <button class="close-btn" onclick="closeDetails()">✕</button>
-            <img src="${anime.image}" alt="${anime.name}">
-            <h2>${anime.name}</h2>
-            <p class="details-genre">${anime.genre}</p>
-<p>⭐ Rating: ${anime.rating}</p>
-<p>📅 Release Year: ${anime.year}</p>
-<p>🎬 Episodes: ${anime.episodes}</p>
-<button onclick="showSeasons('${anime.name}')">
-    📺 Watch Seasons & Episodes
-</button>
-<p>🌐 Language: Hindi Dubbed</p>
-            <p class="details-story">${anime.story}</p>
-<button onclick="window.open('https://www.justwatch.com/in/search?q=' + encodeURIComponent('${anime.name}'), '_blank')">
-    ▶️ Play Now
-</button>
+        <div class="details-box premium-details">
+            <div class="details-hero">
+                <img src="${anime.image}" alt="${anime.name}">
+                <div class="details-hero-overlay"></div>
+                <button class="close-btn" onclick="closeDetails()">✕</button>
+                <div class="details-title">
+                    <h2>${anime.name}</h2>
+                    <p>${anime.genre}</p>
+                </div>
+            </div>
 
-<button onclick="window.open('https://www.youtube.com/results?search_query=' + encodeURIComponent('${anime.name} official trailer'), '_blank')">
-    🎬 Watch Trailer
-</button>
+            <div class="details-content">
+                <div class="details-meta">
+                    <span>⭐ ${anime.rating || "—"}</span>
+                    <span>📅 ${anime.year || "—"}</span>
+                    <span>🎬 ${anime.episodes || "—"} Episodes</span>
+                </div>
 
-<button onclick="addToList('${anime.name}')">
-    ❤️ Add to My List
-</button>
+                <p class="details-language">
+                    🌐 Language: ${anime.hindiDub ? "Hindi Dub listed (unverified)" : "Hindi Dub not confirmed"}
+                </p>
+
+                <p class="details-story">${anime.story || "इस Anime की कहानी की जानकारी जल्द उपलब्ध होगी।"}</p>
+
+                <button class="details-main-btn" onclick="showSeasons('${anime.name}')">
+                    📺 Watch Seasons & Episodes
+                </button>
+                <button onclick="window.open('https://www.justwatch.com/in/search?q=' + encodeURIComponent('${anime.name}'), '_blank')">
+                    ▶️ Play Now
+                </button>
+                <button onclick="window.open('https://www.youtube.com/results?search_query=' + encodeURIComponent('${anime.name} official trailer'), '_blank')">
+                    🎬 Watch Trailer
+                </button>
+                <button onclick="addToList('${anime.name}')">
+                    ❤️ Add to My List
+                </button>
+            </div>
         </div>
     `;
-
     page.style.display = "flex";
 }
 
@@ -238,6 +275,11 @@ const episodeSeasons = {
 function showSeasons(name) {
     const page = document.getElementById("animeDetails");
 
+    if (name === "Big Buck Bunny Demo") {
+        showEpisodes(name, 1, 1);
+        return;
+    }
+
     if (name === "Naruto") {
         showEpisodes(name, 1, 220, true);
         return;
@@ -279,10 +321,9 @@ function showEpisodes(name, season, count, ongoing = false, offset = 0) {
 
     page.innerHTML = `
         <div class="details-box">
-            <button class="close-btn"
-                onclick="${['Naruto', 'One Piece', 'Dragon Ball'].includes(name) ? "showDetails('" + name + "')" : "showSeasons('" + name + "')"}">
+            <div class="back-btn" role="button" tabindex="0" style="display:inline-block!important;background:transparent!important;background-color:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:8px 0!important;color:white!important;" onclick="${['Naruto', 'One Piece', 'Dragon Ball'].includes(name) ? "showDetails('" + name + "')" : "showSeasons('" + name + "')"}">
                 ⬅ Back
-            </button>
+            </div>
             <h2>${name} ${ongoing ? "" : "- Season " + season}</h2>
             <div class="episode-list">
                 ${Array.from({length: end - offset}, (_, i) => `
@@ -483,7 +524,10 @@ const savedPosterCache = JSON.parse(
 let posterQueue = Promise.resolve();
 
 const posterSearchAliases = {
+    "The Ancient Magus' Bride": "Mahoutsukai no Yome",
+    "Grimgar: Ashes and Illusions": "Hai to Gensou no Grimgar",
     "Demon Slayer": "Kimetsu no Yaiba",
+    "Frieren: Beyond Journey's End": "Sousou no Frieren",
     "Pokémon Horizons: The Series": "Pokemon Horizons",
     "Pokémon Journeys: The Series": "Pokemon Journeys",
     "Pokémon the Series: XY": "Pokemon XY",
@@ -574,8 +618,8 @@ function loadAnimePoster(anime, img) {
         });
 
         posterQueue = posterCache[anime.name].then(
-            () => new Promise(resolve => setTimeout(resolve, 200)),
-            () => new Promise(resolve => setTimeout(resolve, 200))
+            () => new Promise(resolve => setTimeout(resolve, 700)),
+            () => new Promise(resolve => setTimeout(resolve, 700))
         );
     }
 
@@ -595,3 +639,111 @@ function loadAnimePoster(anime, img) {
         }
     });
 }
+
+// ===== ANIME HUB FEATURED SLIDER =====
+
+async function initFeaturedSlider() {
+    const titles = [
+        "Naruto",
+        "Demon Slayer",
+        "One Piece",
+        "Jujutsu Kaisen",
+        "Attack on Titan"
+    ];
+
+    const slide = document.getElementById("featuredSlide");
+    if (!slide) return;
+
+    const featured = [];
+    const aliases = {
+        "Demon Slayer": "Kimetsu no Yaiba"
+    };
+
+    for (const name of titles) {
+        const anime = animeData.find(a => a.name === name);
+        if (!anime) continue;
+
+        const searchName = aliases[name] || name;
+
+        try {
+            const response = await fetch("https://graphql.anilist.co", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify({
+                    query: `query ($search: String) {
+                        Media(search: $search, type: ANIME) {
+                            title { english romaji }
+                            coverImage { extraLarge large }
+                        }
+                    }`,
+                    variables: { search: searchName }
+                })
+            });
+
+            const result = await response.json();
+            const media = result.data?.Media;
+
+            if (media && posterTitleMatches(searchName, media)) {
+                anime.image = media.coverImage?.extraLarge ||
+                              media.coverImage?.large || anime.image;
+            }
+
+            featured.push(anime);
+        } catch (error) {
+            console.log("Featured poster error:", name, error);
+            featured.push(anime);
+        }
+
+        await new Promise(resolve => setTimeout(resolve, 700));
+    }
+
+    if (!featured.length) return;
+
+    let current = 0;
+
+    function showFeatured(index) {
+        current = (index + featured.length) % featured.length;
+        const anime = featured[current];
+
+        slide.style.backgroundImage = "none";
+        slide.innerHTML = `
+            <img class="featured-poster" src="${anime.image}" alt="${anime.name}">
+            <div class="featured-info">
+                <span>⚡ FEATURED ANIME</span>
+                <h2>${anime.name}</h2>
+                <p>${anime.story || "Discover this amazing anime adventure."}</p>
+                <button id="featuredWatch">▶ Explore Anime</button>
+            </div>
+        `;
+
+        document.getElementById("featuredWatch")
+            .addEventListener("click", () => showDetails(anime));
+    }
+
+    document.getElementById("sliderPrev").onclick = () => {
+        showFeatured(current - 1);
+        restartTimer();
+    };
+
+    document.getElementById("sliderNext").onclick = () => {
+        showFeatured(current + 1);
+        restartTimer();
+    };
+
+    let timer;
+
+    function restartTimer() {
+        clearInterval(timer);
+        timer = setInterval(() => {
+            showFeatured(current + 1);
+        }, 5000);
+    }
+
+    showFeatured(0);
+    restartTimer();
+}
+
+document.addEventListener("DOMContentLoaded", initFeaturedSlider);
